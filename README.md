@@ -1,21 +1,27 @@
 # أبو يمن بلاس — Android / Expo
 
-هذا المشروع هو غلاف Expo Android لتطبيق أبو يمن بلاس الحالي. يفتح نسخة الويب المتجاوبة داخل WebView مع دعم الرجوع، إعادة التحميل، شاشة التحميل، وتعامل أفضل مع الروابط الخارجية.
+هذا المشروع هو نسخة Android/Expo من تطبيق أبو يمن بلاس. يحتوي الآن على مجلد `android/` مولّد من Expo، لذلك يمكن بناؤه محليًا عبر Gradle أو تلقائيًا عبر GitHub Actions.
 
-## التشغيل المحلي
+## البناء عبر GitHub Actions
+
+1. ارفع محتويات هذا المشروع إلى مستودع GitHub.
+2. افتح تبويب **Actions**.
+3. شغّل workflow باسم **Build Android APK** من خلال **Run workflow**.
+4. بعد نجاح البناء، افتح صفحة التشغيل ثم قسم **Artifacts** وحمّل `abu-yemen-plus-apk`.
+5. فك ضغط artifact وستجد ملف APK.
+
+## البناء المحلي
 
 ```bash
-npm install
-npx expo start
+npm ci
+cd android
+./gradlew assembleRelease --no-daemon
 ```
 
-## إخراج APK عبر EAS
+سيظهر الملف في:
 
-1. ثبّت EAS CLI: `npm install -g eas-cli`
-2. سجّل الدخول: `eas login`
-3. أنشئ بناء Android تجريبي: `eas build -p android --profile preview`
-4. بعد انتهاء البناء، نزّل ملف APK من رابط EAS.
+`android/app/build/outputs/apk/release/app-release.apk`
 
-يمكن تغيير رابط التطبيق عبر متغير البيئة `EXPO_PUBLIC_WEB_APP_URL`. إذا لم يُضبط، يستخدم التطبيق رابط المعاينة الافتراضي المعرّف في `App.js`.
+يمكن تغيير رابط التطبيق عبر متغير البيئة `EXPO_PUBLIC_WEB_APP_URL`. إذا لم يُضبط، يستخدم التطبيق رابط المعاينة الافتراضي في `App.js`.
 
-ملاحظة: هذه البيئة لا تحتوي Android SDK أو Gradle، لذلك لم يتم إخراج ملف APK ثنائي داخل Sandbox. المشروع جاهز للبناء عبر EAS أو Android Studio.
+هذه البيئة لا تحتوي Android SDK كاملًا لإخراج APK ثنائي هنا، لكن ملفات Android وGradle وGitHub Actions أصبحت مضمنة في المشروع.
